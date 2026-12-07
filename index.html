@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DEVKIT — Privacy-first, client-side developer utilities: JSON Formatter, JSON Validator, UUID Generator, Base64 Codec, URL Codec, and Password Generator.">
+  <meta name="theme-color" content="#090d16">
+  <title>DEVKIT — Developer Utilities</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Tool Navigation">
+      <div class="sidebar-brand">
+        <a href="#home" class="brand-link" data-route="home">
+          <span class="brand-logo" aria-hidden="true">&lt;/&gt;</span>
+          <span>DEVKIT</span>
+          <span class="brand-tag">v1.0</span>
+        </a>
+        <button id="sidebar-close" type="button" class="sidebar-close" aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary">
+        <div>
+          <p class="nav-group-label">Overview</p>
+          <ul class="nav-list">
+            <li>
+              <a href="#home" class="nav-link is-active" data-route="home" aria-current="page">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+                <span>All Tools</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="nav-group-label">JSON Tools</p>
+          <ul class="nav-list">
+            <li>
+              <a href="#json-formatter" class="nav-link" data-route="json-formatter">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M8 4H6a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2" stroke-linecap="round" />
+                  <path d="M16 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2" stroke-linecap="round" />
+                </svg>
+                <span>JSON Formatter</span>
+              </a>
+            </li>
+            <li>
+              <a href="#json-validator" class="nav-link" data-route="json-validator">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>JSON Validator</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="nav-group-label">Encoders &amp; Decoders</p>
+          <ul class="nav-list">
+            <li>
+              <a href="#base64" class="nav-link" data-route="base64">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Base64 Codec</span>
+              </a>
+            </li>
+            <li>
+              <a href="#url-codec" class="nav-link" data-route="url-codec">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round" />
+                </svg>
+                <span>URL Encoder / Decoder</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="nav-group-label">Generators</p>
+          <ul class="nav-list">
+            <li>
+              <a href="#uuid-generator" class="nav-link" data-route="uuid-generator">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 7h16M4 17h16M10 3L8 21M16 3l-2 18" stroke-linecap="round" />
+                </svg>
+                <span>UUID Generator</span>
+              </a>
+            </li>
+            <li>
+              <a href="#password-generator" class="nav-link" data-route="password-generator">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="10" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round" />
+                </svg>
+                <span>Password Generator</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="privacy-badge">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          100% Client-Side
+        </span>
+        <span>Zero tracking · No server calls</span>
+      </div>
+    </aside>
+
+    <!-- Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" type="button" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+            </svg>
+          </button>
+          <span id="topbar-title" class="topbar-title">All Developer Tools</span>
+        </div>
+        <div class="topbar-meta">
+          <span class="pill-badge">Local Browser Execution</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- HOME OVERVIEW -->
+        <section id="panel-home" class="tool-panel is-active" data-panel="home" aria-labelledby="home-heading">
+          <div class="hero-banner">
+            <p class="hero-eyebrow">// LOCAL-FIRST DEVELOPER WORKBENCH</p>
+            <h1 id="home-heading" class="hero-title">Essential Developer Utilities, Zero Noise.</h1>
+            <p class="hero-subtitle">
+              Format and validate JSON, generate cryptographic UUIDs and passwords, and encode Base64 or URL strings. Everything executes offline inside your browser — nothing ever leaves your machine.
+            </p>
+          </div>
+
+          <div class="tools-grid">
+            <a href="#json-formatter" class="tool-card" data-route="json-formatter">
+              <div>
+                <div class="tool-card-header">
+                  <span class="tool-card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M8 4H6a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="tool-card-category">JSON</span>
+                </div>
+                <h2 class="tool-card-title">JSON Formatter</h2>
+                <p class="tool-card-desc">Pretty-print, minify, or sort object keys with configurable indentation and byte stats.</p>
+              </div>
+              <span class="tool-card-cta">Open tool &rarr;</span>
+            </a>
+
+            <a href="#json-validator" class="tool-card" data-route="json-validator">
+              <div>
+                <div class="tool-card-header">
+                  <span class="tool-card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="tool-card-category">JSON</span>
+                </div>
+                <h2 class="tool-card-title">JSON Validator</h2>
+                <p class="tool-card-desc">Strict RFC-compliant JSON syntax check with exact line/column pointers and structure summary.</p>
+              </div>
+              <span class="tool-card-cta">Open tool &rarr;</span>
+            </a>
+
+            <a href="#uuid-generator" class="tool-card" data-route="uuid-generator">
+              <div>
+                <div class="tool-card-header">
+                  <span class="tool-card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 7h16M4 17h16M10 3L8 21M16 3l-2 18" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="tool-card-category">CRYPTO</span>
+                </div>
+                <h2 class="tool-card-title">UUID Generator</h2>
+                <p class="tool-card-desc">Generate single or bulk RFC 4122 v4 UUIDs with uppercase, compact, or URN formatting.</p>
+              </div>
+              <span class="tool-card-cta">Open tool &rarr;</span>
+            </a>
+
+            <a href="#base64" class="tool-card" data-route="base64">
+              <div>
+                <div class="tool-card-header">
+                  <span class="tool-card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="tool-card-category">ENCODING</span>
+                </div>
+                <h2 class="tool-card-title">Base64 Encoder / Decoder</h2>
+                <p class="tool-card-desc">UTF-8 safe Base64 encoding and decoding with optional URL-safe alphabet support.</p>
+              </div>
+              <span class="tool-card-cta">Open tool &rarr;</span>
+            </a>
+
+            <a href="#url-codec" class="tool-card" data-route="url-codec">
+              <div>
+                <div class="tool-card-header">
+                  <span class="tool-card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round" />
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="tool-card-category">ENCODING</span>
+                </div>
+                <h2 class="tool-card-title">URL Encoder / Decoder</h2>
+                <p class="tool-card-desc">Percent-encode or decode URL components and full URLs, plus inspect parsed query parameters.</p>
+              </div>
+              <span class="tool-card-cta">Open tool &rarr;</span>
+            </a>
+
+            <a href="#password-generator" class="tool-card" data-route="password-generator">
+              <div>
+                <div class="tool-card-header">
+                  <span class="tool-card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="10" rx="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="tool-card-category">SECURITY</span>
+                </div>
+                <h2 class="tool-card-title">Password Generator</h2>
+                <p class="tool-card-desc">Unbiased CSPRNG passwords with customizable character sets, entropy estimate, and strength meter.</p>
+              </div>
+              <span class="tool-card-cta">Open tool &rarr;</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- TOOL 1: JSON FORMATTER -->
+        <section id="panel-json-formatter" class="tool-panel" data-panel="json-formatter" aria-labelledby="json-fmt-heading" hidden>
+          <div class="panel-header">
+            <div>
+              <h1 id="json-fmt-heading" class="panel-title">JSON Formatter</h1>
+              <p class="panel-subtitle">Beautify, minify, or normalize JSON locally with customizable indentation.</p>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <button id="jf-format-btn" type="button" class="btn btn-primary">Format</button>
+                <button id="jf-minify-btn" type="button" class="btn btn-secondary">Minify</button>
+                <label class="sr-only" for="jf-indent">Indentation</label>
+                <select id="jf-indent" class="select-input" aria-label="Indentation size">
+                  <option value="2" selected>2 spaces</option>
+                  <option value="4">4 spaces</option>
+                  <option value="tab">Tab</option>
+                </select>
+                <label class="checkbox-label">
+                  <input id="jf-sort-keys" type="checkbox">
+                  <span>Sort keys</span>
+                </label>
+              </div>
+              <div class="toolbar-group">
+                <button id="jf-sample-btn" type="button" class="btn btn-ghost btn-sm">Sample</button>
+                <button id="jf-copy-btn" type="button" class="btn btn-ghost btn-sm">Copy Output</button>
+                <button id="jf-clear-btn" type="button" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+            </div>
+
+            <div class="editor-split">
+              <div>
+                <label class="field-label" for="jf-input">
+                  <span>Input JSON</span>
+                  <span id="jf-input-meta" class="field-meta">0 chars · 0 B</span>
+                </label>
+                <textarea id="jf-input" class="code-area" spellcheck="false" placeholder='Paste JSON here, e.g. {"name":"devkit","ready":true}'></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="jf-output">
+                  <span>Formatted Output</span>
+                  <span id="jf-output-meta" class="field-meta">0 chars · 0 B</span>
+                </label>
+                <textarea id="jf-output" class="code-area" readonly spellcheck="false" placeholder="Formatted JSON will appear here..."></textarea>
+              </div>
+            </div>
+
+            <div id="jf-status" class="status-banner" role="alert" hidden></div>
+          </div>
+        </section>
+
+        <!-- TOOL 2: JSON VALIDATOR -->
+        <section id="panel-json-validator" class="tool-panel" data-panel="json-validator" aria-labelledby="json-val-heading" hidden>
+          <div class="panel-header">
+            <div>
+              <h1 id="json-val-heading" class="panel-title">JSON Validator</h1>
+              <p class="panel-subtitle">Verify JSON syntax and inspect root type, nesting depth, and exact error coordinates.</p>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <button id="jv-validate-btn" type="button" class="btn btn-primary">Validate JSON</button>
+                <label class="checkbox-label">
+                  <input id="jv-live-toggle" type="checkbox" checked>
+                  <span>Validate as you type</span>
+                </label>
+              </div>
+              <div class="toolbar-group">
+                <button id="jv-sample-valid-btn" type="button" class="btn btn-ghost btn-sm">Valid Sample</button>
+                <button id="jv-sample-invalid-btn" type="button" class="btn btn-ghost btn-sm">Invalid Sample</button>
+                <button id="jv-copy-btn" type="button" class="btn btn-ghost btn-sm">Copy Input</button>
+                <button id="jv-clear-btn" type="button" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="jv-input">
+                <span>JSON Payload</span>
+                <span id="jv-input-meta" class="field-meta">0 chars · 0 B</span>
+              </label>
+              <textarea id="jv-input" class="code-area" spellcheck="false" placeholder='Enter JSON to validate, e.g. {"users": [{"id": 1}]}'></textarea>
+            </div>
+
+            <div id="jv-status" class="status-banner" role="status" aria-live="polite" hidden></div>
+            <div id="jv-stats" class="stats-row" hidden></div>
+          </div>
+        </section>
+
+        <!-- TOOL 3: UUID GENERATOR -->
+        <section id="panel-uuid-generator" class="tool-panel" data-panel="uuid-generator" aria-labelledby="uuid-heading" hidden>
+          <div class="panel-header">
+            <div>
+              <h1 id="uuid-heading" class="panel-title">UUID v4 Generator</h1>
+              <p class="panel-subtitle">Generate cryptographically random RFC 4122 version 4 UUIDs in the browser.</p>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <button id="uuid-generate-btn" type="button" class="btn btn-primary">Generate UUIDs</button>
+                <label class="checkbox-label" for="uuid-count">
+                  <span>Count</span>
+                  <input id="uuid-count" class="number-input" type="number" min="1" max="50" value="5" style="width: 76px;">
+                </label>
+              </div>
+              <div class="toolbar-group">
+                <button id="uuid-copy-all-btn" type="button" class="btn btn-secondary btn-sm">Copy All</button>
+                <button id="uuid-clear-btn" type="button" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+            </div>
+
+            <div class="toolbar" style="margin-bottom: 14px;">
+              <div class="toolbar-group">
+                <label class="checkbox-label">
+                  <input id="uuid-uppercase" type="checkbox">
+                  <span>Uppercase</span>
+                </label>
+                <label class="checkbox-label">
+                  <input id="uuid-no-hyphens" type="checkbox">
+                  <span>Remove hyphens</span>
+                </label>
+                <label class="checkbox-label">
+                  <input id="uuid-urn" type="checkbox">
+                  <span>URN prefix (<code>urn:uuid:</code>)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="output-box" aria-live="polite">
+              <ul id="uuid-list" class="output-list"></ul>
+            </div>
+            <div id="uuid-status" class="status-banner" role="alert" hidden></div>
+          </div>
+        </section>
+
+        <!-- TOOL 4: BASE64 ENCODER / DECODER -->
+        <section id="panel-base64" class="tool-panel" data-panel="base64" aria-labelledby="base64-heading" hidden>
+          <div class="panel-header">
+            <div>
+              <h1 id="base64-heading" class="panel-title">Base64 Encoder / Decoder</h1>
+              <p class="panel-subtitle">Full UTF-8 support for text and Unicode symbols with optional URL-safe alphabet.</p>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <button id="b64-encode-btn" type="button" class="btn btn-primary">Encode &rarr; Base64</button>
+                <button id="b64-decode-btn" type="button" class="btn btn-secondary">Decode &rarr; Text</button>
+                <label class="checkbox-label">
+                  <input id="b64-urlsafe" type="checkbox">
+                  <span>URL-safe (<code>-</code> / <code>_</code>)</span>
+                </label>
+              </div>
+              <div class="toolbar-group">
+                <button id="b64-swap-btn" type="button" class="btn btn-ghost btn-sm">Swap</button>
+                <button id="b64-copy-btn" type="button" class="btn btn-ghost btn-sm">Copy Output</button>
+                <button id="b64-clear-btn" type="button" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+            </div>
+
+            <div class="editor-split">
+              <div>
+                <label class="field-label" for="b64-input">
+                  <span>Input</span>
+                  <span id="b64-input-meta" class="field-meta">0 chars · 0 B</span>
+                </label>
+                <textarea id="b64-input" class="code-area" spellcheck="false" placeholder="Enter plain text to encode or Base64 string to decode..."></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="b64-output">
+                  <span>Output</span>
+                  <span id="b64-output-meta" class="field-meta">0 chars · 0 B</span>
+                </label>
+                <textarea id="b64-output" class="code-area" readonly spellcheck="false" placeholder="Result will appear here..."></textarea>
+              </div>
+            </div>
+
+            <div id="b64-status" class="status-banner" role="alert" hidden></div>
+          </div>
+        </section>
+
+        <!-- TOOL 5: URL ENCODER / DECODER -->
+        <section id="panel-url-codec" class="tool-panel" data-panel="url-codec" aria-labelledby="url-heading" hidden>
+          <div class="panel-header">
+            <div>
+              <h1 id="url-heading" class="panel-title">URL Encoder / Decoder</h1>
+              <p class="panel-subtitle">Percent-encode query values or full URLs and inspect parsed query parameters.</p>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <button id="url-encode-btn" type="button" class="btn btn-primary">Encode</button>
+                <button id="url-decode-btn" type="button" class="btn btn-secondary">Decode</button>
+                <label class="sr-only" for="url-mode">Encoding mode</label>
+                <select id="url-mode" class="select-input" aria-label="URL encoding mode">
+                  <option value="component" selected>Component (encodeURIComponent)</option>
+                  <option value="full">Full URI (encodeURI)</option>
+                </select>
+                <label class="checkbox-label">
+                  <input id="url-plus-space" type="checkbox">
+                  <span>Form <code>+</code> as space</span>
+                </label>
+              </div>
+              <div class="toolbar-group">
+                <button id="url-swap-btn" type="button" class="btn btn-ghost btn-sm">Swap</button>
+                <button id="url-copy-btn" type="button" class="btn btn-ghost btn-sm">Copy Output</button>
+                <button id="url-clear-btn" type="button" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+            </div>
+
+            <div class="editor-split">
+              <div>
+                <label class="field-label" for="url-input">
+                  <span>Input</span>
+                  <span id="url-input-meta" class="field-meta">0 chars · 0 B</span>
+                </label>
+                <textarea id="url-input" class="code-area" spellcheck="false" placeholder="https://example.com/search?q=hello world&tag=dev+kit"></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="url-output">
+                  <span>Output</span>
+                  <span id="url-output-meta" class="field-meta">0 chars · 0 B</span>
+                </label>
+                <textarea id="url-output" class="code-area" readonly spellcheck="false" placeholder="Encoded or decoded URL will appear here..."></textarea>
+              </div>
+            </div>
+
+            <div id="url-status" class="status-banner" role="alert" hidden></div>
+
+            <div id="url-params-wrap" class="breakdown-table-wrap" hidden>
+              <table class="breakdown-table" aria-label="Parsed URL query parameters">
+                <thead>
+                  <tr>
+                    <th scope="col">Query Key</th>
+                    <th scope="col">Decoded Value</th>
+                  </tr>
+                </thead>
+                <tbody id="url-params-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 6: PASSWORD GENERATOR -->
+        <section id="panel-password-generator" class="tool-panel" data-panel="password-generator" aria-labelledby="pwd-heading" hidden>
+          <div class="panel-header">
+            <div>
+              <h1 id="pwd-heading" class="panel-title">Password Generator</h1>
+              <p class="panel-subtitle">Generate unbiased, high-entropy passwords using <code>crypto.getRandomValues</code>.</p>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="password-display-row">
+              <div id="pwd-output" class="password-display" aria-live="polite" tabindex="0"></div>
+              <button id="pwd-copy-btn" type="button" class="btn btn-secondary">Copy</button>
+              <button id="pwd-generate-btn" type="button" class="btn btn-primary">Regenerate</button>
+              <button id="pwd-clear-btn" type="button" class="btn btn-ghost">Clear</button>
+            </div>
+
+            <div class="strength-meter">
+              <div class="strength-track" aria-hidden="true">
+                <div id="pwd-strength-fill" class="strength-fill" data-level="strong"></div>
+              </div>
+              <div class="strength-meta">
+                <span>Strength: <strong id="pwd-strength-label">Strong</strong></span>
+                <span id="pwd-entropy-label">0 bits of entropy</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="pwd-length-range">
+                <span>Password Length</span>
+                <span id="pwd-length-value" class="field-meta">20 characters</span>
+              </label>
+              <div class="range-control">
+                <input id="pwd-length-range" type="range" min="8" max="128" value="20" aria-label="Password length slider">
+                <input id="pwd-length-number" class="number-input" type="number" min="8" max="128" value="20" style="width: 78px;" aria-label="Password length number">
+              </div>
+            </div>
+
+            <div class="options-grid">
+              <label class="checkbox-label">
+                <input id="pwd-upper" type="checkbox" checked>
+                <span>Uppercase (A-Z)</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="pwd-lower" type="checkbox" checked>
+                <span>Lowercase (a-z)</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="pwd-digits" type="checkbox" checked>
+                <span>Numbers (0-9)</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="pwd-symbols" type="checkbox" checked>
+                <span>Symbols (!@#$%^&amp;*)</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="pwd-no-ambiguous" type="checkbox">
+                <span>Exclude ambiguous (0, O, I, l, 1)</span>
+              </label>
+            </div>
+
+            <div id="pwd-status" class="status-banner" role="alert" hidden></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Live Toast Region -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
