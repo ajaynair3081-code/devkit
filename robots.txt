@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ajaynair3081-code.github.io/devkit/sitemap.xml
